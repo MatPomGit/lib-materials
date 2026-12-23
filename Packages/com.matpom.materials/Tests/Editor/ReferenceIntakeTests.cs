@@ -28,6 +28,31 @@ namespace MatPom.Materials.Editor.Tests
         }
 
         [Test]
+        public void DefaultPaletteIsCompleteAndReusable()
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (!shader || !shader.isSupported) Assert.Ignore("Graphics-capable URP required.");
+            string folder = MaterialBuilder.Output + "/Reference-Default";
+            if (Directory.Exists(folder) || File.Exists(folder + ".meta")) Assert.Ignore("Preserve existing local default palette.");
+            try
+            {
+                Assert.AreEqual(folder, ReferencePaletteIntake.GenerateDefault());
+                var ground = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_Ground.asset");
+                Assert.AreEqual(.19f, ground.baseColor.r);
+                Assert.AreEqual(.03f, ground.metallic);
+                Assert.IsNull(ground.baseMap);
+                var pine = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_TreePine.asset");
+                Assert.AreEqual(.21f, pine.baseColor.g);
+                Assert.AreEqual(.5f, pine.smoothness);
+                Assert.AreEqual("COMPLETE: 5", System.Linq.Enumerable.Last(File.ReadAllLines(folder + "/report.txt")));
+                var hash = AssetDatabase.GetAssetDependencyHash(folder + "/M_Ground.mat");
+                Assert.AreEqual(folder, ReferencePaletteIntake.GenerateDefault());
+                Assert.AreEqual(hash, AssetDatabase.GetAssetDependencyHash(folder + "/M_Ground.mat"));
+            }
+            finally { AssetDatabase.DeleteAsset(folder); }
+        }
+
+        [Test]
         public void EmptyAndUnlistedSourcesFailClosed()
         {
             Assert.Throws<ArgumentException>(() => ReferencePaletteIntake.Import("../other"));

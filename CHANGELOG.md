@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Domyślna neutralna paleta pięciu autorskich powierzchni gotowa bez map zewnętrznych.
+
 - Lokalny import neutralnych materiałów i map z ograniczonej listy, bez kopiowania oryginalnych shaderów ani publikowania tekstur.
 
 - Pakiet 0.2.0 (rozwojowy), paleta demonstracyjna: sześć niezależnych materiałów, okresowe tekstury barwy i stabilne nazwy plików; wspólny punkt wejścia GUI, CLI i integracji Studio.

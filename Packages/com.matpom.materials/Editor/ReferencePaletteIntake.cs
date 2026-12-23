@@ -96,6 +96,68 @@ namespace MatPom.Materials.Editor
             return map;
         }
 
+        // Reusable, authored neutral scalar palette; no imported images or external assets.
+        public static string GenerateDefault()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Generate in Edit Mode.");
+            if (!SafeRoot(Application.dataPath)) throw new InvalidOperationException("Unsafe destination project.");
+            if (!AssetDatabase.IsValidFolder(MaterialBuilder.Output))
+                AssetDatabase.CreateFolder("Assets", "GeneratedMaterials");
+            if (!SafeRoot(Path.GetFullPath(MaterialBuilder.Output)))
+                throw new InvalidOperationException("Unsafe output root.");
+            string folder = MaterialBuilder.Output + "/Reference-Default";
+            if (File.Exists(folder) || Directory.Exists(folder) || File.Exists(folder + ".meta"))
+            {
+                if (!SafeRoot(Path.GetFullPath(folder)) || !File.Exists(folder + "/report.txt")
+                    || File.ReadLines(folder + "/report.txt").LastOrDefault() != "COMPLETE: 5"
+                    || !Names.All(n => AssetDatabase.LoadAssetAtPath<Material>(folder + "/" + n + ".mat")
+                        && AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/" + n + ".asset")))
+                    throw new IOException("Existing default palette is incomplete; preserve or move it explicitly.");
+                return folder;
+            }
+            if (string.IsNullOrEmpty(AssetDatabase.CreateFolder(MaterialBuilder.Output, "Reference-Default")))
+                throw new IOException("Cannot create default palette.");
+            var colors = new[] {
+                new Color(.19f, .17f, .13f, 1),
+                new Color(.509434f, .509434f, .509434f, 1),
+                new Color(.15f, .34f, .09f, 1),
+                new Color(.21f, .12f, .055f, 1),
+                new Color(.075f, .21f, .075f, 1)
+            };
+            var metallic = new[] { .03f, .02f, 0f, 0f, 0f };
+            var smoothness = new[] { .18f, .14f, .5f, .5f, .5f };
+            try
+            {
+                for (int i = 0; i < Names.Length; i++)
+                {
+                    var p = ScriptableObject.CreateInstance<MaterialPreset>();
+                    try
+                    {
+                        p.name = Names[i];
+                        p.baseColor = colors[i];
+                        p.metallic = metallic[i];
+                        p.smoothness = smoothness[i];
+                        SaveSurface(p, folder);
+                    }
+                    finally { if (p && !AssetDatabase.Contains(p)) UnityEngine.Object.DestroyImmediate(p); }
+                }
+                AssetDatabase.SaveAssets();
+                File.WriteAllLines(folder + "/report.txt", Names.Select(n => n + ": default").Concat(new[] { "COMPLETE: 5" }));
+                AssetDatabase.ImportAsset(folder + "/report.txt", ImportAssetOptions.ForceSynchronousImport);
+                return folder;
+            }
+            catch { AssetDatabase.DeleteAsset(folder); throw; }
+        }
+
+        static void SaveSurface(MaterialPreset preset, string folder)
+        {
+            var m = MaterialBuilder.CreateMaterial(preset);
+            try { AssetDatabase.CreateAsset(m, folder + "/" + preset.name + ".mat"); }
+            finally { if (m && !AssetDatabase.Contains(m)) UnityEngine.Object.DestroyImmediate(m); }
+            AssetDatabase.CreateAsset(preset, folder + "/" + preset.name + ".asset");
+        }
+
         public static string Import(string sourceRoot)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -132,10 +194,7 @@ namespace MatPom.Materials.Editor
                         p.occlusionMap = CopyMap(root, folder, Textures[i] + "_ambient.png", 2, report);
                         if (!valid && !p.baseMap && !p.normalMap && !p.occlusionMap) continue;
                         if (!valid && p.baseMap) p.baseColor = Color.white;
-                        var m = MaterialBuilder.CreateMaterial(p);
-                        try { AssetDatabase.CreateAsset(m, folder + "/" + Names[i] + ".mat"); }
-                        finally { if (m && !AssetDatabase.Contains(m)) UnityEngine.Object.DestroyImmediate(m); }
-                        AssetDatabase.CreateAsset(p, folder + "/" + Names[i] + ".asset");
+                        SaveSurface(p, folder);
                         count++;
                         report.Add(Names[i] + ": generated");
                     }
