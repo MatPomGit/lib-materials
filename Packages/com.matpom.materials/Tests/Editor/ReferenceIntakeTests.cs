@@ -33,23 +33,36 @@ namespace MatPom.Materials.Editor.Tests
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader || !shader.isSupported) Assert.Ignore("Graphics-capable URP required.");
             string folder = MaterialBuilder.Output + "/Reference-Default";
-            if (Directory.Exists(folder) || File.Exists(folder + ".meta")) Assert.Ignore("Preserve existing local default palette.");
+            bool hadPalette = Directory.Exists(folder) || File.Exists(folder) || File.Exists(folder + ".meta");
+            var names = new[] { "M_Ground", "M_Road", "M_TreeLeaves", "M_TreeTrunk", "M_TreePine" };
+            var paths = System.Linq.Enumerable.SelectMany(names, n => new[] { folder + "/" + n + ".mat", folder + "/" + n + ".asset" });
+            Hash128[] Snapshot() => System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(paths, path => AssetDatabase.GetAssetDependencyHash(path)));
+            var before = hadPalette ? Snapshot() : null;
             try
             {
                 Assert.AreEqual(folder, ReferencePaletteIntake.GenerateDefault());
-                var ground = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_Ground.asset");
-                Assert.AreEqual(.19f, ground.baseColor.r);
-                Assert.AreEqual(.03f, ground.metallic);
-                Assert.IsNull(ground.baseMap);
-                var pine = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_TreePine.asset");
-                Assert.AreEqual(.21f, pine.baseColor.g);
-                Assert.AreEqual(.5f, pine.smoothness);
+                foreach (string name in names)
+                {
+                    Assert.IsTrue(AssetDatabase.LoadAssetAtPath<Material>(folder + "/" + name + ".mat"));
+                    Assert.IsTrue(AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/" + name + ".asset"));
+                }
+                if (!hadPalette)
+                {
+                    var ground = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_Ground.asset");
+                    Assert.AreEqual(.19f, ground.baseColor.r);
+                    Assert.AreEqual(.03f, ground.metallic);
+                    Assert.IsNull(ground.baseMap);
+                    var pine = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_TreePine.asset");
+                    Assert.AreEqual(.21f, pine.baseColor.g);
+                    Assert.AreEqual(.5f, pine.smoothness);
+                }
                 Assert.AreEqual("COMPLETE: 5", System.Linq.Enumerable.Last(File.ReadAllLines(folder + "/report.txt")));
-                var hash = AssetDatabase.GetAssetDependencyHash(folder + "/M_Ground.mat");
+                var hash = Snapshot();
+                if (hadPalette) CollectionAssert.AreEqual(before, hash);
                 Assert.AreEqual(folder, ReferencePaletteIntake.GenerateDefault());
-                Assert.AreEqual(hash, AssetDatabase.GetAssetDependencyHash(folder + "/M_Ground.mat"));
+                CollectionAssert.AreEqual(hash, Snapshot());
             }
-            finally { AssetDatabase.DeleteAsset(folder); }
+            finally { if (!hadPalette) AssetDatabase.DeleteAsset(folder); }
         }
 
         [Test]
