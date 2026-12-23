@@ -61,6 +61,7 @@ namespace MatPom.Materials.Editor.Tests
                 File.WriteAllText(ground, Sample);
                 File.WriteAllBytes(jpeg, pixel.EncodeToJPG());
                 var original = File.ReadAllBytes(jpeg);
+                File.WriteAllBytes(Path.Combine(textures, "leafs_3.jpg"), original);
                 File.WriteAllText(Path.Combine(textures, "grass_1_normal.png"), "version https://git-lfs.github.com/spec/v1");
                 File.WriteAllText(Path.Combine(materials, "unlisted.mat"), Sample);
                 first = ReferencePaletteIntake.Import(root);
@@ -68,6 +69,9 @@ namespace MatPom.Materials.Editor.Tests
                 Assert.AreNotEqual(first, second);
                 Assert.IsTrue(File.Exists(first + "/report.txt"));
                 Assert.IsTrue(File.Exists(first + "/M_Ground.mat"));
+                Assert.IsTrue(File.Exists(first + "/M_TreePine.mat"));
+                var pine = AssetDatabase.LoadAssetAtPath<MaterialPreset>(first + "/M_TreePine.asset");
+                Assert.AreEqual(first + "/leafs_3.jpg", AssetDatabase.GetAssetPath(pine.baseMap));
                 Assert.IsFalse(File.Exists(first + "/unlisted.mat"));
                 Assert.IsFalse(File.Exists(first + "/grass_1_normal.png"));
                 Assert.AreEqual(Sample, File.ReadAllText(ground));

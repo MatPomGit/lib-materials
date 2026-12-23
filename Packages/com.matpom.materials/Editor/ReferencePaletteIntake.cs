@@ -13,7 +13,7 @@ namespace MatPom.Materials.Editor
     public static class ReferencePaletteIntake
     {
         static readonly string[] Names = { "M_Ground", "M_Road", "M_TreeLeaves", "M_TreeTrunk", "M_TreePine" };
-        static readonly string[] Textures = { "grass_1", "road_1", "leafs_1", "bark_1", "grass_3" };
+        static readonly string[] Textures = { "grass_1", "road_1", "leafs_1", "bark_1", "leafs_3" };
         const string MaterialDir = "Assets/_Project/Generated/Materials";
         const string TextureDir = "Assets/_Project/Textures";
 
