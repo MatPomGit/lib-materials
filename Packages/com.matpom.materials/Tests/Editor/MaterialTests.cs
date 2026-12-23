@@ -53,6 +53,41 @@ namespace MatPom.Materials.Editor.Tests
         }
 
         [Test]
+        public void DemoProducesReusableDeterministicMaterialsWithoutOverwrite()
+        {
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (!shader || !shader.isSupported) Assert.Ignore("Graphics-capable URP required.");
+            string first = null, second = null;
+            try
+            {
+                first = Path.GetDirectoryName(MaterialBuilder.GenerateDemo()).Replace('\\', '/');
+                second = Path.GetDirectoryName(MaterialBuilder.GenerateDemo()).Replace('\\', '/');
+                Assert.AreNotEqual(first, second);
+                Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<SceneAsset>(first + "/Palette.unity"));
+                for (int i = 1; i <= 6; i++)
+                {
+                    var a = AssetDatabase.LoadAssetAtPath<Texture2D>(first + $"/Base-{i:00}.asset");
+                    var b = AssetDatabase.LoadAssetAtPath<Texture2D>(second + $"/Base-{i:00}.asset");
+                    Assert.IsNotNull(a); Assert.IsNotNull(b);
+                    Assert.AreEqual(128, a.width); Assert.AreEqual(128, a.height);
+                    Assert.IsTrue(a.isDataSRGB); Assert.AreEqual(TextureWrapMode.Repeat, a.wrapMode);
+                    Assert.Greater(a.mipmapCount, 1);
+                    CollectionAssert.AreEqual(a.GetPixels32(), b.GetPixels32());
+                    var material = AssetDatabase.LoadAssetAtPath<Material>(first + $"/Material-{i:00}.mat");
+                    var preset = AssetDatabase.LoadAssetAtPath<MaterialPreset>(first + $"/Preset-{i:00}.asset");
+                    Assert.IsNotNull(material); Assert.IsNotNull(preset);
+                    Assert.AreEqual(a, material.GetTexture("_BaseMap"));
+                    Assert.AreEqual(a, preset.baseMap);
+                }
+            }
+            finally
+            {
+                if (first != null) AssetDatabase.DeleteAsset(first);
+                if (second != null) AssetDatabase.DeleteAsset(second);
+            }
+        }
+
+        [Test]
         public void OpaquePresetPreservesAuthorValues()
         {
             var p = ScriptableObject.CreateInstance<MaterialPreset>();

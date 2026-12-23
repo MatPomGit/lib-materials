@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "com.matpom.materials",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "MatPom.Materials.Editor.MaterialPreset",
@@ -10,10 +10,13 @@
     "MatPom.Materials.Editor.MaterialBuilder.CreateMaterial",
     "MatPom.Materials.Editor.MaterialBuilder.Generate",
     "MatPom.Materials.Editor.MaterialBuilder.GenerateSelected",
-    "MatPom.Materials.Editor.MaterialBuilder.GenerateFromCommandLine"
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateFromCommandLine",
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateDemo",
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateDemoMenu"
   ],
   "serialization_contracts": [
-    "MaterialPreset asset, opaque URP Lit material asset and palette scene"
+    "MaterialPreset asset, opaque URP Lit material asset and palette scene",
+    "GenerateDemo returns Assets/GeneratedMaterials/<guid>/Palette.unity; sibling Material-01.mat through Material-06.mat, Preset-01.asset through Preset-06.asset and Base-01.asset through Base-06.asset"
   ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",

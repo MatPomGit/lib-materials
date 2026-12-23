@@ -1,6 +1,6 @@
 {
   "name": "com.matpom.materials",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "MatPom Materials",
   "description": "Art-directed opaque URP Lit surface materials and neutral palette in Unity Editor.",
   "unity": "6000.7",
