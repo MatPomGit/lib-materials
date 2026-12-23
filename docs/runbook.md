@@ -1,15 +1,8 @@
-# Runbook uruchomienia i wydania biblioteki
+# Obsługa
 
-**Stan: NOT_CONFIGURED.** Szablon nie ma produkcyjnego runtime, pakietu ani aktywnego wsparcia.
+1. Create > Materials > Artistic Surface Preset; wybierz barwę, metallic/smoothness i opcjonalnie własne legalne mapy. Base/emission to zazwyczaj sRGB; metallic/gloss i occlusion to dane liniowe, normal musi mieć typ Normal Map. Sprawdź ostrzeżenia. Niepoprawna mapa normal lub Normal Map w innym slocie zostaje pominięta; importery nie są modyfikowane. Materiał nie jest laboratoryjnym modelem właściwości fizycznych.
+2. Zaznacz preset. Tools > Materials > Generate Selected. Unity zapisze niezależne pliki .mat, kopie presetów i scenę palety w Assets/GeneratedMaterials/GUID. Otwórz Palette.unity. Materiały są nieprzezroczyste: Glossy Opaque nie symuluje transparentnego szkła, a Wood Tone/Stone Tone bez tekstur to tylko próbki barwy i połysku.
+3. Dopracuj własne materiały i oświetlenie w docelowej scenie. Materiały wspólne dla profili Draft i Film, które regulują jakość renderowania w projekcie. Nie powiela się materiałów między profilami.
+4. Windows: `& $UnityExe -batchmode -quit -projectPath $ProjectPath -executeMethod MatPom.Materials.Editor.MaterialBuilder.GenerateFromCommandLine -logFile $LogPath`. Opcjonalnie `-materialPreset Assets/...asset`. Bez parametru powstaje sześć neutralnych swatchy; edytor z grafiką i URP, ścieżka w logu. Nie uruchamiaj podczas Play Mode.
 
-Po pierwszej implementacji zapisz zweryfikowane polecenia budowania, instalacji w czystym środowisku, testów API, diagnostyki, rollbacku i odtwarzania wersji. Opisz SHA źródeł, narzędzia, lockfile, hash wynikowego artefaktu i uprawnienia. Bez sekretów, prywatnych logów i rzeczywistych danych osób badanych.
-
-Rozdziel: walidację statyczną, build, test artefaktu, wydanie, publikację do registry i instalację konsumenta. Każdy etap ma własne dowody. `NOT_RUN` i `NOT_RELEASED` nie oznaczają `PASS`.
-
-Zobacz [instalację](installation.md), [release](releases.md), [kompatybilność](compatibility.md) i [supply-chain](security/supply-chain.md).
-
-## Administracyjna bramka `main`
-
-Stan stwierdzony 2026-11-20: aktywny ruleset `27652859` zawierał jedynie `deletion` i `non_fast_forward` oraz `bypass_mode: always`. Nie wymuszał zatwierdzonego PR ani obowiązkowego CI. Dokumentacja i zielone testy nie zmieniają konfiguracji GitHub.
-
-Przed wydaniem wymagaj `Require a pull request before merging`, niezależnego `APPROVED` i `Require status checks to pass` dla sprawdzonego joba `validate` (workflow `Scaffold CI`). Ustal poprawną tożsamość źródła checka, ogranicz bypass i bezpośrednie zapisy do `main` oraz przetestuj odmowę merge bez recenzji. W repo prywatnym `validate` może być pominięty; zapewnij uprawnioną kontrolę exact SHA zamiast traktować `SKIPPED` jako dowód. Do czasu faktycznego wdrożenia bramki obowiązuje `GATE_UNENFORCED / HOLD`.
+Kolejne próby nie nadpisują scen. Przerwany przebieg może zostawić niekompletny odrębny katalog. Odbiór: czysty import Unity, testy EditMode, scena palety i ręczna kontrola materiałów, map, oświetlenia i wyglądu na GPU. NOT_RUN.

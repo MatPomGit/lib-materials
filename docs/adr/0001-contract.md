@@ -1,7 +1,3 @@
-# ADR-0001: kanoniczny właściciel komponentu
+# ADR-0001: jeden pakiet UPM
 
-Status: proposed
-
-Decyzja: repozytorium przechowuje oryginalny kod oraz aktualne publiczne kontrakty. Repozytoria manuskryptowe odwołują się do niego przez wersjonowane zależności.
-
-Konsekwencje: brak dublowania kodu, konieczność kontroli kompatybilności i niezmiennych wydań.
+Kanoniczny pakiet materiałów artystycznych niezależny od studia i rejestracji obrazu. Konsument instaluje przypięty Git SHA. Własne mapy są referencjami do zasobów projektu, nie kopiami.

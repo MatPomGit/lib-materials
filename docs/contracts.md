@@ -1,5 +1,5 @@
-# Stabilność API, interfejsy i migracje
+# Kontrakty
 
-Zdefiniuj publiczny API, nazwy symboli, typy, wyjątki, jednostki, semantykę wejść/wyjść i wersję schematu.
-Dla semantycznie niezgodnej zmiany: nowy MAJOR, udokumentowana migracja i testy kompatybilności odbiorców.
-`config/api.json` jest rejestrem planu; nie oznacza, że biblioteka udostępnia już API.
+MaterialPreset: baseColor RGBA [0,1] (alfa nie jest używana do przezroczystości); metallic i smoothness [0,1]; normalStrength [0,2], occlusionStrength [0,1], emissionColor RGB [0,16]. Opcjonalne Texture2D baseMap, metallicGlossMap, normalMap, occlusionMap, emissionMap wymagają trwałych assetów. Metallic/gloss: kanał R metallic, A smoothness (skala smoothness parametru); occlusion G. Kolor/emission zwykle sRGB, mapy danych linear. Normal map tylko po potwierdzeniu liniowego TextureImporter NormalMap; nieodpowiednie mapy są pomijane. Niezgodność przestrzeni barw pozostałych map daje ostrzeżenie bez zmiany importera; ocenę wyglądu wykonuje autor.
+
+Validate: odrzuca błędne wartości i nietrwałe referencje. TextureWarnings: ostrzeżenia importu, bez zmian. CreateMaterial: nowy nieprzezroczysty URP Lit, odrzuca brak shader/properties. Generate(preset): zapisuje niezależny katalog i zwraca ścieżkę palety. GenerateSelected: wskazany preset. GenerateFromCommandLine: opcjonalny -materialPreset; bez parametru sześć przykładowych swatchy. Brak nadpisywania scen.
