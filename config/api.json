@@ -12,11 +12,17 @@
     "MatPom.Materials.Editor.MaterialBuilder.GenerateSelected",
     "MatPom.Materials.Editor.MaterialBuilder.GenerateFromCommandLine",
     "MatPom.Materials.Editor.MaterialBuilder.GenerateDemo",
-    "MatPom.Materials.Editor.MaterialBuilder.GenerateDemoMenu"
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateDemoMenu",
+    "MatPom.Materials.Editor.ReferencePaletteIntake.TryReadScalars",
+    "MatPom.Materials.Editor.ReferencePaletteIntake.Import",
+    "MatPom.Materials.Editor.ReferencePaletteIntake.ImportFromCommandLine",
+    "MatPom.Materials.Editor.ReferencePaletteIntake.GenerateDefault"
   ],
   "serialization_contracts": [
     "MaterialPreset asset, opaque URP Lit material asset and palette scene",
-    "GenerateDemo returns Assets/GeneratedMaterials/<guid>/Palette.unity; sibling Material-01.mat through Material-06.mat, Preset-01.asset through Preset-06.asset and Base-01.asset through Base-06.asset"
+    "GenerateDemo returns Assets/GeneratedMaterials/<guid>/Palette.unity; sibling Material-01.mat through Material-06.mat, Preset-01.asset through Preset-06.asset and Base-01.asset through Base-06.asset",
+    "Local reference folder Assets/GeneratedMaterials/Reference-<guid>, completed report.txt and allowlisted material names",
+    "GenerateDefault returns Assets/GeneratedMaterials/Reference-Default with five scalar presets and report.txt COMPLETE: 5; existing complete assets preserved"
   ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
