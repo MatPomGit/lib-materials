@@ -10,7 +10,7 @@ evidence_status: not_run
 device_validation_status: not_run
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
+source_version: 0.2.0
 next_action: clean_import_editmode_and_gpu_capture
 blockers:
   - unity_editor_and_gpu_validation

@@ -4,7 +4,7 @@
   "type": "lib",
   "component_id": "lib-materials",
   "display_name": "MatPom Materials",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "release_status": "development",
   "owner": "MatPomGit",
   "license_spdx": "Apache-2.0",
