@@ -1,0 +1,3 @@
+# MatPom Materials
+
+Edytor Unity do tworzenia nieprzezroczystych materiałów artystycznych URP Lit. Create > Materials > Artistic Surface Preset; wybierz preset i Tools > Materials > Generate Selected. Kolor, metallic i smoothness oraz opcjonalne własne mapy. Błędne sloty są ostrzegane, źródłowych importerów nie zmieniamy. Każde generowanie odrębnych materiałów, kopii presetów i statycznej sceny palety zapisuje do Assets/GeneratedMaterials. Bez dodatkowych shaderów, pobierania tekstur i modelowania fizycznych parametrów materiału. Glossy Opaque to nie przezroczyste szkło. Import Unity i render GPU: NOT_RUN.

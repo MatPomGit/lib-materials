@@ -1,11 +1,24 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
+  "name": "com.matpom.materials",
   "api_version": "0.1.0",
   "stability": "experimental",
-  "public_entrypoints": [],
-  "serialization_contracts": [],
+  "public_entrypoints": [
+    "MatPom.Materials.Editor.MaterialPreset",
+    "MatPom.Materials.Editor.MaterialBuilder.Validate",
+    "MatPom.Materials.Editor.MaterialBuilder.TextureWarnings",
+    "MatPom.Materials.Editor.MaterialBuilder.CreateMaterial",
+    "MatPom.Materials.Editor.MaterialBuilder.Generate",
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateSelected",
+    "MatPom.Materials.Editor.MaterialBuilder.GenerateFromCommandLine"
+  ],
+  "serialization_contracts": [
+    "MaterialPreset asset, opaque URP Lit material asset and palette scene"
+  ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Unity Editor 6000.7",
+    "URP Lit"
+  ]
 }

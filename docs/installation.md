@@ -1,5 +1,9 @@
 # Instalacja
 
-Uzupełnij **po** wdrożeniu konkretnego stosu technologicznego. Opisz wymagania systemu, instrukcję środowiska izolowanego, sposób użycia stabilnego wydania i sprawdzenie checksum.
-Przykłady mają używać przypiętej wersji, tagu lub SHA, nie przypadkowego HEAD.
-Zależności nie są instalowane automatycznie podczas walidacji szablonu.
+Unity Editor 6.7 z URP i dostępem do shader Lit. Package Manager Git URL z przypiętym SHA:
+
+```text
+https://github.com/MatPomGit/lib-materials.git?path=/Packages/com.matpom.materials#<pełny SHA>
+```
+
+Zachowaj manifest i lockfile projektu. Brak własnego runtime, dodatkowych zależności UPM i pobierania tekstur. [Obsługa](runbook.md).

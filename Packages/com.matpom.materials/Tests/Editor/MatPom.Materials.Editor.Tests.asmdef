@@ -1,0 +1,13 @@
+{
+  "name": "MatPom.Materials.Editor.Tests",
+  "references": [
+    "MatPom.Materials.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
