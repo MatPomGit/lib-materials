@@ -1,51 +1,55 @@
 # ROADMAP
 
-Zakres: pierwsze stabilne wydanie. Zadania i błędy: GitHub Issues; grupy wydań: Milestones. Nie twórz BACKLOG.md ani TODO.md. SemVer jest niezależny od dojrzałości.
+Plan pierwszego stabilnego wydania, 2026-12-24. Stan źródła: UPM 0.2.0, Unity 6000.7.1f1. Wspólne materiały artystyczne URP Lit i legalne tekstury, bez modyfikacji oryginalnych shaderów. Studio i pozostałe pakiety używają referencji.
 
-Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evidence: https://github.com/OWNER/REPO/pull/123` (również issue, commit lub actions/runs). Dowód musi potwierdzać kryterium; sam link nie jest dowodem. Cofnij zaznaczenie, jeśli dowód utracił ważność. Szablon nie jest dowodem działania pakietu.
+Potwierdzono 8/8 testów EditMode w konsumenckim CI Studio na Linux/llvmpipe; wskazany pin 9a6f19d ma identyczne drzewo jak sprawdzony main. Odbiór Windows/GPU nie jest potwierdzony. Nie oznacza to wydania.
 
-`python scripts/roadmap_progress.py` oblicza postęp jako udział spełnionych kryteriów oraz najwyższy kolejny w pełni ukończony etap od M0. Jest to miara realizacji kryteriów, nie nakładu pracy ani jakości. M8 oznacza utrzymanie po M7; dalsze wydania planuj w Issues/Milestones.
+Kryteria realizuj w kolejności; zadania w Issues, wydania w Milestones. Oznacz [x] wyłącznie po potwierdzeniu i podaj dowód. Postęp: `python scripts/roadmap_progress.py` mierzy udział spełnionych kryteriów, nie nakład ani jakość. [Wspólny plan Studio](https://github.com/MatPomGit/unity-studio/blob/main/ROADMAP.md). Bez duplikowania API ani zbędnych zależności.
 
 ## M0 Koncepcja
 
-- [ ] M0.1 Uzgodniono cel, odbiorców i zakres
-- [ ] M0.2 Uzgodniono kryteria akceptacji MVP
+- [x] M0.1 Cel, odbiorca i granice pakietu opisane w README i architekturze. | evidence: https://github.com/MatPomGit/lib-materials/commit/0fe23b753747bb87e2b8c6f32d6e5aac75de067a
+- [ ] M0.2 Zatwierdź kryterium MVP: lokalna paleta powierzchni oraz bezpieczny import kopii dopuszczonych map, z kontrolą wyglądu i niezmienionych źródeł.
 
 ## M1 Architektura
 
-- [ ] M1.1 Walidacja struktury przechodzi
-- [ ] M1.2 Uzgodniono rzeczywiste interfejsy i zależności
+- [x] M1.1 Bramki statyczne scaffold, budżety dokumentacji i regresje Pythona ukończone na bazowym SHA. | evidence: https://github.com/MatPomGit/lib-materials/actions/runs/51491688257
+- [ ] M1.2 Utrzymaj MaterialPreset/MaterialBuilder/ReferencePaletteIntake; jawne mapy sRGB/linear, kanały i kopie importera.
 
 ## M2 MVP
 
-- [ ] M2.1 Działa minimalny przepływ użytkownika
-- [ ] M2.2 Test dymny rzeczywistego MVP przechodzi
+- [ ] M2.1 W Windows wygeneruj domyślną paletę i paletę demonstracyjną, sprawdź render wszystkich swatchy i brak zmiany źródłowych map.
+- [ ] M2.2 Oddziel dwa przepływy: ReferencePaletteIntake.Import importuje jedynie dopuszczone kopie map base JPEG/normal/AO PNG; metallic/gloss (R/A) przypisz jawnie przez MaterialPreset/MaterialBuilder. Sprawdź barwy, kanały, mipmapy, ostrzeżenia i źródła.
 
 ## M3 Implementacja
 
-- [ ] M3.1 Zaimplementowano funkcje zakresu wydania
-- [ ] M3.2 Testy jednostkowe i przypadki brzegowe przechodzą
+- [x] M3.1 Bazowy zestaw 8 testów Unity EditMode przechodzi w konsumenckim CI na Linux/llvmpipe. | evidence: https://github.com/MatPomGit/unity-studio/actions/runs/51492852111
+- [ ] M3.2 Dodaj kontrolowane biblioteczne warianty powierzchni: drewno, kamień, beton, malowany metal, roślinność i tkanina; korzystaj z istniejącego URP Lit.
+- [ ] M3.3 Rozwiń porównanie na identycznej scenie oświetleniowej, czytelną paletę i mapy; wybór rozdzielczości 1K/2K/4K tylko w kopiach za zgodą.
 
 ## M4 Walidacja
 
-- [ ] M4.1 Testy integracyjne i regresyjne na platformach docelowych przechodzą
-- [ ] M4.2 Zweryfikowano bezpieczeństwo, licencje i zależności
+- [ ] M4.1 Zweryfikuj neutralną paletę w Studio w bliskim i dalszym kadrze, przy dziennym i miękkim sztucznym świetle; brak brakujących lub różowych materiałów.
+- [ ] M4.2 Zmierz VRAM i czas klatki; sprawdź źródłowe prawa i duplikaty po hashu, nie kopiuj zewnętrznych shaderów, nie publikuj prywatnych tekstur.
+- [ ] M4.3 Sprawdź zależności przechodnie, licencje, prawa do dystrybucji i pochodzenie zasobów; lokalne prawo użycia przed importem. Zachowaj dane prywatne lokalnie.
 
 ## M5 Użyteczność
 
-- [ ] M5.1 Instalacja i przykład działają w czystym środowisku
-- [ ] M5.2 Dokumentacja odpowiada rzeczywistemu API lub interfejsowi
+- [ ] M5.1 Paleta jest dostępna w Studio przez istniejący panel. Materiał przypisuje się do rekwizytu oraz krajobrazu bez pisania kodu.
+- [ ] M5.2 Udokumentuj import legalnych map, dobór profilu i sposób przywrócenia źródłowego wyglądu; brak nadpisania własnych scen.
 
 ## M6 Stabilizacja
 
-- [ ] M6.1 Zweryfikowano kontrakt, SemVer i migracje
-- [ ] M6.2 Bramki wydania oraz niezależny review zakończone
+- [ ] M6.1 Czysta instalacja kandydata na dokładnym pinie w Studio; pełne adekwatne regresje, publiczne API, SemVer, migracja i kompatybilność od aktualnego pinu. Bez zmian historycznych snapshotów.
+- [ ] M6.2 Zamknij rzeczywiste regresje, przeprowadź niezależny review exact HEAD, audyt przechodnich zależności/licencji i przygotuj hash identyfikowalnego artefaktu przed wydaniem.
 
 ## M7 Wydanie stabilne
 
-- [ ] M7.1 Autoryzowane stabilne wydanie z identyfikowalnym artefaktem jest dostępne
-- [ ] M7.2 Instalacja wydanego artefaktu i test odbiorcy przechodzą
+- [ ] M7.1 Po osobnej autoryzacji stabilny artefakt jest faktycznie dostępny z identyfikatorem i zweryfikowaną sumą kontrolną.
+- [ ] M7.2 Czysta instalacja pakietu i odbiór docelowej sceny Studio po przypięciu nowej wersji przechodzą.
 
-## Najbliższe prace
+## Kierunek po MVP
 
-M2–M3: import, testy EditMode, paleta i wizualna kontrola materiałów/map. M4–M5: test odbiorcy unity-studio, render na GPU, ocena licencji. M6–M7: niezależny review i autoryzowane wydanie. Testy Unity oczekują na wykonanie.
+Ewentualne szkło, dodatkowe shadery i bardziej złożone materiały dopiero po realnej potrzebie artystycznej i pozytywnym porównaniu jakości/czasu. Nie zastępuj URP Lit bez dowodu.
+
+Publikacja tylko po odbiorze M6, prawach do dystrybucji i zgodzie właściciela.
