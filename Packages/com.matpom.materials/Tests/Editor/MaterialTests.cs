@@ -57,9 +57,17 @@ namespace MatPom.Materials.Editor.Tests
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader || !shader.isSupported) Assert.Ignore("Graphics-capable URP required.");
+            var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            string temporaryScene = "Assets/MaterialTest-" + System.Guid.NewGuid().ToString("N") + ".unity";
+            bool temporarySave = string.IsNullOrEmpty(original.path);
             string first = null, second = null;
             try
             {
+                if (temporarySave)
+                {
+                    Assert.IsTrue(Application.isBatchMode, "Save the active scene before running this test interactively.");
+                    Assert.IsTrue(UnityEditor.SceneManagement.EditorSceneManager.SaveScene(original, temporaryScene));
+                }
                 first = Path.GetDirectoryName(MaterialBuilder.GenerateDemo()).Replace('\\', '/');
                 second = Path.GetDirectoryName(MaterialBuilder.GenerateDemo()).Replace('\\', '/');
                 Assert.AreNotEqual(first, second);
@@ -84,6 +92,13 @@ namespace MatPom.Materials.Editor.Tests
             {
                 if (first != null) AssetDatabase.DeleteAsset(first);
                 if (second != null) AssetDatabase.DeleteAsset(second);
+                if (temporarySave && AssetDatabase.LoadAssetAtPath<SceneAsset>(temporaryScene))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.NewScene(
+                        UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                        UnityEditor.SceneManagement.NewSceneMode.Single);
+                    AssetDatabase.DeleteAsset(temporaryScene);
+                }
             }
         }
 
