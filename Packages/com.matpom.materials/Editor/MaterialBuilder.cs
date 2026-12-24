@@ -241,10 +241,20 @@ namespace MatPom.Materials.Editor
                     AssetDatabase.CreateAsset(materials[i], folder + $"/Material-{i + 1:00}.mat");
                 }
                 var original = SceneManager.GetActiveScene();
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                var scene = default(Scene);
+                string output = folder + "/Palette.unity";
                 try
                 {
-                    if (!SceneManager.SetActiveScene(scene)) throw new InvalidOperationException("Cannot activate output scene.");
+                    scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                    if (!SceneManager.SetActiveScene(scene))
+                    {
+                        if (!EditorSceneManager.SaveScene(scene, output))
+                            throw new IOException("Cannot initialize output scene.");
+                        if (scene.IsValid()) EditorSceneManager.CloseScene(scene, true);
+                        scene = EditorSceneManager.OpenScene(output, OpenSceneMode.Additive);
+                        if (!SceneManager.SetActiveScene(scene))
+                            throw new InvalidOperationException("Cannot activate output scene.");
+                    }
                     for (int i = 0; i < materials.Count; i++)
                     {
                         var sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -268,7 +278,6 @@ namespace MatPom.Materials.Editor
                     camera.orthographic = true; camera.orthographicSize = 3;
                     camera.clearFlags = CameraClearFlags.SolidColor;
                     camera.backgroundColor = new Color(0.14f, 0.15f, 0.16f);
-                    string output = folder + "/Palette.unity";
                     if (!EditorSceneManager.SaveScene(scene, output)) throw new IOException("Cannot save palette scene.");
                     return output;
                 }
