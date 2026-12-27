@@ -126,7 +126,7 @@ namespace MatPom.Materials.Editor
                 new Color(.075f, .21f, .075f, 1)
             };
             var metallic = new[] { .03f, .02f, 0f, 0f, 0f };
-            var smoothness = new[] { .18f, .14f, .5f, .5f, .5f };
+            var smoothness = new[] { .18f, .14f, .18f, .12f, .18f };
             try
             {
                 for (int i = 0; i < Names.Length; i++)
