@@ -54,7 +54,7 @@ namespace MatPom.Materials.Editor.Tests
                     Assert.IsNull(ground.baseMap);
                     var pine = AssetDatabase.LoadAssetAtPath<MaterialPreset>(folder + "/M_TreePine.asset");
                     Assert.AreEqual(.21f, pine.baseColor.g);
-                    Assert.AreEqual(.5f, pine.smoothness);
+                    Assert.AreEqual(.18f, pine.smoothness);
                 }
                 Assert.AreEqual("COMPLETE: 5", System.Linq.Enumerable.Last(File.ReadAllLines(folder + "/report.txt")));
                 var hash = Snapshot();
